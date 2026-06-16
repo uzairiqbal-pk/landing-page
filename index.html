@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- i think this makes it work on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapStore - Buy Cool Stuff</title>
+
+    <!-- using google fonts, my friend told me about this -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* remove default margin and padding from everything */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background-color: #1a1a2e;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #e94560;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* change color when mouse goes over link */
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        /* this makes part of the title red */
+        .hero h1 span {
+            color: #e94560;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 500px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* main red button */
+        .btn-main {
+            background-color: #e94560;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background-color: #c73652;
+        }
+
+        /* the second button with outline only */
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #1a1a2e;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 80px 40px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .features h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .features > p {
+            color: #777;
+            margin-bottom: 50px;
+        }
+
+        /* 3 cards in a row using grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        /* big emoji icon size */
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .feature-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing {
+            padding: 80px 40px;
+            text-align: center;
+            background: white;
+        }
+
+        .pricing h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .pricing > p {
+            color: #777;
+            margin-bottom: 50px;
+        }
+
+        /* all 3 cards side by side */
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 280px;
+        }
+
+        /* middle card is highlighted with red border */
+        .price-card.popular {
+            border-color: #e94560;
+            position: relative;
+        }
+
+        .popular-badge {
+            background: #e94560;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .price-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: #e94560;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin: 20px 0 30px;
+            text-align: left;
+        }
+
+        .price-card ul li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* checkmark before each list item */
+        .price-card ul li::before {
+            content: "✓  ";
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .price-card .btn-main {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a2e;
+            color: #aaa;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer .footer-logo {
+            color: #e94560;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .made-by {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+
+        /* for tablets */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            /* 2 columns on tablet */
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* hiding nav links on small screen, didnt add hamburger menu yet */
+            .nav-links {
+                display: none;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+
+        /* for small phones */
+        @media (max-width: 480px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            /* 1 column on phone */
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features, .pricing {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">SnapStore</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION - this is the big banner at top -->
+    <section class="hero">
+        <h1>Shop Smarter, <br> <span>Live Better.</span></h1>
+        <p>Welcome to SnapStore! Find your favorite products at the best prices with fast delivery.</p>
+        <a href="#pricing" class="btn-main">Get Started</a>
+        <a href="#features" class="btn-outline">Learn More</a>
+    </section>
+
+    <!-- FEATURES - showing what makes us good -->
+    <section class="features" id="features">
+        <h2>Why SnapStore?</h2>
+        <p>Here are some reasons why people love us</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Delivery</h3>
+                <p>Get your order delivered in just 2-3 days. No delays, no stress.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Payment</h3>
+                <p>Your money is safe with us. We use SSL encryption for all payments.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💸</div>
+                <h3>Best Prices</h3>
+                <p>We promise the lowest prices in the market. Guaranteed.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Easy Returns</h3>
+                <p>Not happy with your order? Return it within 7 days. No questions asked.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Our store works great on phones too. I tried to make it responsive.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>24/7 Support</h3>
+                <p>Need help? We are always here for you. Message us anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing" id="pricing">
+        <h2>Simple Pricing</h2>
+        <p>No hidden charges. What you see is what you pay.</p>
+
+        <div class="pricing-cards">
+
+            <!-- plan 1 - free -->
+            <div class="price-card">
+                <h3>Basic</h3>
+                <div class="price">Free <span>/month</span></div>
+                <ul>
+                    <li>Browse 10 Products</li>
+                    <li>Basic Support</li>
+                    <li>Normal Delivery</li>
+                    <li>1 Return Per Month</li>
+                </ul>
+                <a href="#" class="btn-main">Start Free</a>
+            </div>
+
+            <!-- plan 2 - this one is highlighted because most people buy it -->
+            <div class="price-card popular">
+                <span class="popular-badge">⭐ Most Popular</span>
+                <h3>Pro</h3>
+                <div class="price">$9 <span>/month</span></div>
+                <ul>
+                    <li>Unlimited Products</li>
+                    <li>Priority Support</li>
+                    <li>Fast Delivery (2 days)</li>
+                    <li>Unlimited Returns</li>
+                </ul>
+                <a href="#" class="btn-main">Buy Pro</a>
+            </div>
+
+            <!-- plan 3 - for big businesses -->
+            <div class="price-card">
+                <h3>Business</h3>
+                <div class="price">$24 <span>/month</span></div>
+                <ul>
+                    <li>Everything in Pro</li>
+                    <li>Dedicated Manager</li>
+                    <li>Same Day Delivery</li>
+                    <li>Bulk Order Discount</li>
+                </ul>
+                <a href="#" class="btn-main">Contact Us</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">SnapStore</div>
+        <p>© 2024 SnapStore. All rights reserved.</p>
+        <p>Pakistan 🇵🇰</p>
+        <!-- my name for the project submission -->
+        <p class="made-by">Made with ❤️ by Uzair Iqbal &nbsp;|&nbsp; Web Dev Project #2</p>
+    </footer>
+
+</body>
+</html>
